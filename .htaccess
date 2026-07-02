@@ -1,0 +1,27 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 模块页面伪静态
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-zA-Z0-9\-\_]+)\.html$ index.php?mod=$1 [L,QSA]
+
+    # 支付页面伪静态
+    RewriteRule ^pay/(.*)$ pay.php?s=$1 [L,QSA]
+
+    # API接口伪静态
+    RewriteRule ^api/(.*)$ api.php?s=$1 [L,QSA]
+
+    # 文档页面伪静态
+    RewriteRule ^doc/([a-zA-Z0-9\-\_]+)\.html$ index.php?doc=$1 [L,QSA]
+</IfModule>
+
+# 禁止目录浏览
+Options -Indexes
+
+# 禁止访问敏感文件和目录
+<FilesMatch "^(config\.php|\.htaccess|\.env|composer\.json|composer\.lock)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
